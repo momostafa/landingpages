@@ -66,6 +66,12 @@ A curated visual overview of the LandingPages project. The repository includes f
   </tr>
 </table>
 
+<p align="center">
+  <img src="showcase/InsertToChatSmall.gif" alt="LandingPages AI Workflows Preview" width="100%" />
+</p>
+
+[▶️ Watch the full 2:50 walkthrough on YouTube](https://www.youtube.com/watch?v=v6Pf60E1vLw)
+
 ## 🆕 New Features
 
 ### [![GitHub Release](https://img.shields.io/github/v/release/momostafa/landingpages)](https://github.com/momostafa/landingpages/releases/latest)
