@@ -451,7 +451,10 @@ Admin panel configuration is in `app/Providers/Filament/AdminPanelProvider.php`.
 
 ### Packages Used
 
-- [z3d0x/filament-fabricator](https://github.com/z3d0x/filament-fabricator) - Page builder framework
+- [z3d0x/filament-fabricator](https://github.com/z3d0x/filament-fabricator) - Page builder
+- [momostafa/filament-copilot-dev](https://github.com/momostafa/filament-copilot-dev) - Filament Copilot fork from [eslam-reda-div/filament-copilot](https://github.com/eslam-reda-div/filament-copilot)
+- [momostafa/filament-spotlight](https://github.com/momostafa/filament-spotlight) - Filament Spotlight fork from [pxlrbt/filament-spotlight](https://github.com/pxlrbt/filament-spotlight)
+- [wire-elements/spotlight](https://github.com/wire-elements/spotlight) - Spotlight
 - [Astrotomic/laravel-translatable](https://github.com/Astrotomic/laravel-translatable) - Laravel translation package
 - [happenv-com/filament-translatable](https://github.com/happenv-com/filament-translatable) - Filament translation form component
 - [mokhosh/filament-rating](https://github.com/mokhosh/filament-rating) - Rating component
