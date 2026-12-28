@@ -19,6 +19,7 @@ return [
     'default_for_transcription' => 'openai',
     'default_for_embeddings' => 'openai',
     'default_for_reranking' => 'cohere',
+    'default_for_classification' => 'openai',
 
     /*
     |--------------------------------------------------------------------------
@@ -35,6 +36,7 @@ return [
         'embeddings' => [
             'cache' => false,
             'store' => env('CACHE_STORE', 'database'),
+            'individually' => true,
         ],
     ],
 
@@ -61,9 +63,10 @@ return [
             'key' => env('AZURE_OPENAI_API_KEY'),
             'url' => env('AZURE_OPENAI_URL'),
             'api_version' => env('AZURE_OPENAI_API_VERSION', '2025-04-01-preview'),
-            'deployment' => env('AZURE_OPENAI_DEPLOYMENT', 'gpt-4o'),
+            'deployment' => env('AZURE_OPENAI_DEPLOYMENT', 'gpt-6-sol'),
             'embedding_deployment' => env('AZURE_OPENAI_EMBEDDING_DEPLOYMENT', 'text-embedding-3-small'),
-            'image_deployment' => env('AZURE_OPENAI_IMAGE_DEPLOYMENT', 'gpt-image-1'),
+            'image_deployment' => env('AZURE_OPENAI_IMAGE_DEPLOYMENT', 'gpt-image-2.5-flare'),
+            'store' => env('AZURE_OPENAI_STORE', true),
         ],
 
         'bedrock' => [
@@ -74,6 +77,12 @@ return [
             'secret_access_key' => env('AWS_SECRET_ACCESS_KEY'),
             'session_token' => env('AWS_SESSION_TOKEN'),
             'use_default_credential_provider' => env('AWS_USE_DEFAULT_CREDENTIALS', true),
+            'assume_role' => [
+                'arn' => env('AWS_BEDROCK_ASSUME_ROLE_ARN'),
+                'session_name' => env('AWS_BEDROCK_ASSUME_ROLE_SESSION_NAME'),
+                'duration_seconds' => env('AWS_BEDROCK_ASSUME_ROLE_DURATION_SECONDS'),
+                'external_id' => env('AWS_BEDROCK_ASSUME_ROLE_EXTERNAL_ID'),
+            ],
         ],
 
         'cohere' => [
@@ -121,12 +130,32 @@ return [
         'openai' => [
             'driver' => 'openai',
             'key' => env('OPENAI_API_KEY'),
-            'url' => env('OPENAI_URL', 'https://api.openai.com/v1'),
+            'models' => [
+                'text' => [
+                    'default' => env('OPENAI_AI_MODEL'),
+                ],
+                'classification' => [
+                    'default' => env('OPENAI_AI_MODEL'),
+                ],
+            ],
+            'url' => env('OPENAI_URL', 'https://api.openai.com/v1'), // https://api.openai.com/v1 http://localhost:1235/v1
+            'store' => env('OPENAI_STORE', true),
+        ],
+
+        'openai-compatible' => [
+            'driver' => 'openai-compatible',
+            'url' => env('OPENAI_COMPATIBLE_URL'),
+            'key' => env('OPENAI_COMPATIBLE_API_KEY'),
         ],
 
         'openrouter' => [
             'driver' => 'openrouter',
             'key' => env('OPENROUTER_API_KEY'),
+        ],
+
+        'typesafe' => [
+            'driver' => 'typesafe',
+            'key' => env('TYPESAFE_API_KEY'),
         ],
 
         'voyageai' => [

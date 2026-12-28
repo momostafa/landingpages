@@ -4,15 +4,25 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use EslamRedaDiv\FilamentCopilot\Concerns\HasCopilotChat;
+use Filament\Models\Contracts\HasAvatar;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
-class User extends Authenticatable
+class User extends Authenticatable implements HasAvatar
 {
+    use HasCopilotChat;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    public function getFilamentAvatarUrl(): ?string
+    {
+        // return $this->avatar_url;
+        return asset('assets/img/emails/settings-gear-check.png');
+    }
 
     /**
      * The attributes that are mass assignable.

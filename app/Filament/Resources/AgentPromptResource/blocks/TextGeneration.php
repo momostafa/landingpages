@@ -5,6 +5,7 @@ namespace App\Filament\Resources\AgentPromptResource\Blocks;
 use App\Models\AgentPrompt;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\Hidden;
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Repeater;
@@ -35,8 +36,24 @@ class TextGeneration
                             ->default(true)
                             ->helperText('Enable or Disbale This Prompt'),
                     ]),
+                Section::make('Model Settings')
+                    ->description(__('Here you define the Model settings'))
+                    ->collapsible()
+                    ->collapsed(false)
+                    ->schema([
+                        Group::make()
+                            ->schema([
+                                KeyValue::make('model_settings')
+                                    ->keyPlaceholder('Property name')
+                                    ->default([
+                                        'max_tokens' => '2048',
+                                        'temperature' => '0.7',
+                                    ]),
+                            ]),
+                    ])->columnSpan(2),
+
                 Section::make('Prompt Settings Section')
-                    ->description(__('You define the settings here then you can compose the Final Prompt!'))
+                    ->description(__('Here you define the settings here then you can compose the Final Prompt!'))
                     ->collapsible()
                     ->collapsed(false)
                     ->schema([
@@ -64,7 +81,7 @@ class TextGeneration
                                     ->live(debounce: 500)
                                     ->label('System Prompt')
                                     ->placeholder('Enter System prompt')
-                                    ->default('You are a Generalist Expert Copywriter. Your primary goal is to assist the user with [taskType] tasks in a [toneLabel] tone')
+                                    ->default("You are an expert copywriter. Your primary goal is to assist the user with rewrite tasks according to the user's instructions.")
                                     ->columnSpanFull()
                                     ->required(),
 
@@ -91,8 +108,7 @@ class TextGeneration
                                         'persuasive' => 'Persuasive',
                                     ])
                                     ->live(debounce: 500)
-                                    ->columnSpan(2)
-                                    ->required(),
+                                    ->columnSpan(2),
 
                                 RichEditor::make('task_prompt')
                                     ->toolbarButtons([
@@ -106,8 +122,7 @@ class TextGeneration
                                     ->label('Task Prompt')
                                     ->default("Your sole task is to rewrite the user's content.")
                                     ->placeholder('Enter Task prompt')
-                                    ->columnSpanFull()
-                                    ->required(),
+                                    ->columnSpanFull(),
                             ]),
                         FusedGroup::make([
                             Select::make('limit_length_by')
@@ -131,8 +146,7 @@ class TextGeneration
                                         $set('percent_direction', null);
                                     }
                                 })
-                                ->columnSpan(1)
-                                ->required(),
+                                ->columnSpan(1),
 
                             TextInput::make('limit_length_min')
                                 ->label('Min Length')
@@ -144,7 +158,8 @@ class TextGeneration
                                 ->live(debounce: 500)
                                 ->columnSpan(1)
                                 ->hidden(fn (Get $get) => $get('limit_length_by') === 'percent')
-                                ->required(fn (Get $get) => $get('limit_length_by') !== 'percent'),
+                                // ->required(fn (Get $get) => filled($get('limit_length_by')) !== 'percent'),
+                                ->required(fn (Get $get) => in_array(filled($get('limit_length_by')), ['word', 'sentence', 'Paragraph', 'character'])),
 
                             TextInput::make('limit_length_max')
                                 ->label('Max Length')
@@ -155,7 +170,8 @@ class TextGeneration
                                 ->live(debounce: 500)
                                 ->columnSpan(2)
                                 ->hidden(fn (Get $get) => $get('limit_length_by') === 'percent')
-                                ->required(fn (Get $get) => $get('limit_length_by') !== 'percent'),
+                                // ->required(fn (Get $get) => filled($get('limit_length_by')) !== 'percent'),
+                                ->required(fn (Get $get) => in_array(filled($get('limit_length_by')), ['word', 'sentence', 'Paragraph', 'character'])),
 
                             Radio::make('percent_direction')
                                 ->default('increase')
@@ -167,7 +183,7 @@ class TextGeneration
                                 ->inline()
                                 ->columnSpan(2)
                                 ->hidden(fn (Get $get) => $get('limit_length_by') !== 'percent')
-                                ->required(fn (Get $get) => $get('limit_length_by') === 'percent'),
+                                ->required(fn (Get $get) => filled($get('limit_length_by')) === 'percent'),
 
                             Select::make('limit_percent')
                                 ->label('Percentage By')
@@ -184,7 +200,7 @@ class TextGeneration
                                 ->live(debounce: 500)
                                 ->columnSpan(1)
                                 ->hidden(fn (Get $get) => $get('limit_length_by') !== 'percent')
-                                ->required(fn (Get $get) => $get('limit_length_by') === 'percent'),
+                                ->required(fn (Get $get) => filled($get('limit_length_by')) === 'percent'),
 
                         ])->label('Text Generation Limits')->live(debounce: 500)->columns(4),
 
@@ -222,7 +238,7 @@ class TextGeneration
                             ])
                             ->default([
                                 ['constraint' => 'Maintain factual accuracy without interpretation.'],
-                                ['constraint' => 'Use bullet points for multiple key points.'],
+                                ['constraint' => "Do not include any introductory remarks, conversational filler (such as 'Certainly', 'Here is...', etc.) or concluding statements."],
                             ]),
 
                         RichEditor::make('examples')
@@ -236,9 +252,8 @@ class TextGeneration
                             ->live(debounce: 500)
                             ->label('Examples')
                             ->default('Input Example: 500-word blog post -> Output Example: 1000-word blog post')
-                            ->placeholder('Enter Footer Prompt Constraint')
-                            ->columnSpanFull()
-                            ->required(),
+                            ->placeholder('Enter Learning Shoots Examples')
+                            ->columnSpanFull(),
 
                     ])->columnSpan(2),
                 Section::make('Final Prompt Composer Section')
@@ -261,7 +276,7 @@ class TextGeneration
                                     ])
                                     ->live(debounce: 500)
                                     ->label('System Prompt Composer')
-                                    ->placeholder('Use @ to add dynamic tags while you compose the structure of the final system prompt')
+                                    ->placeholder('Use @ to add dynamic tags while you compose the structure of the final system prompt. Only filled fileds will be available')
                                     ->default('')
                                     ->columnSpanFull(),
                             ]),

@@ -72,6 +72,8 @@ A curated visual overview of the LandingPages project. The repository includes f
 
 - **AI Content Generation**: Advanced AI integration allowing users to generate, preview, and apply multiple content variants directly within the builder.
 - **Prompt Builder**: A dynamic workspace for composing reusable prompt templates with TipTap JSON-based rich text formatting and string interpolation.
+- **Mention System**: Users can reference specific fields/blocks (e.g., `Folio.about.description`) via `@` mentions, which are resolved into context for the LLM and rendered as clickable source badges in the chat history.
+- **Insert To Chat**: A conversational interface allowing users to "inject" specific block content into a chat session for iterative refinement with surgical database updates.
 
 ## ⚠️ Important Notes
 
@@ -93,6 +95,25 @@ The Page model includes a `user_id` field, making the application SaaS-ready fro
 - Future multi-tenancy support
 - User-specific page permissions
 
+### Integrations & Dependencies
+
+This project integrates with private forks for core functionality:
+
+- **CopilotChat Integration**: Uses `momostafa/filament-copilot-dev`
+- **Spotlight Integration**: Uses `momostafa/filament-spotlight`
+
+### AI Generation Architecture (Important Distinction)
+
+It is critical to note that there are two separate AI generation workflows in this system. While both use the **Prompt Builder** as the common source for templates, their execution models are distinct:
+
+1. **AI Content Generation (`class ContentAction extends Action`)**: 
+   - **Purpose**: Direct execution.
+   - **Behavior**: Designed for one-shot generation where the user selects a variant and applies it directly to a page block.
+
+2. **CopilotChat Integration (`class InsertToChatAction extends Action`)**:
+   - **Purpose**: Conversational & Resumable.
+   - **Behavior**: Designed for multi-turn dialogue where content is "injected" into a chat session for iterative refinement, with the ability to resume conversations and update the database via the chat interface.
+
 ## ✨ Features
 
 - **SaaS-Ready Starter Kit** - Built with multi-user architecture from day one
@@ -111,22 +132,29 @@ The Page model includes a `user_id` field, making the application SaaS-ready fro
 - **SQLite by Default** - Quick setup with included demo database
 - **AI Content Generation**: Generate high-quality content variants using LLMs. Select your favorite variant and apply it instantly to the page block without losing other field data (e.g., images, headings).
 
-## 🤖 AI Content Generation Overview
+## 🤖 AI Content Generation Interaction Modules
 
-The module provides a seamless workflow for generating and applying AI-powered content:
+The system provides two distinct ways to interact with AI, depending on your workflow needs:
 
-1. **Prompt Builder**: Compose dynamic prompt templates with TipTap JSON-based rich text formatting and string interpolation.
-2. **Variant Generation**: Generate multiple high-quality rewrite variants using the Laravel AI SDK.
-3. **Interactive Selection**: Use `ToggleButtons` to preview different options side-by-side.
-4. **Seamless Application**: Apply a selected variant directly to a nested Builder block field (e.g., `about.description`) while preserving all other data in that block.
+### 1. Direct Content Generation (One-Shot)
 
-## 🛠️ Integrating AI Content Generation
+**Best for:** Quick, targeted improvements to specific text fields.
+**Workflow**: You trigger a generation for a specific field, preview multiple high-quality variants side-by-side, and click "Apply" to instantly update the block.
+**Experience**: High speed, low friction. Ideal for "filling in the blanks" or refining existing copy.
 
-You can easily attach the AI generation workflow to any form component (Textarea, RichEditor, etc.) using the `hintAction` method. This allows users to trigger the variant generation and selection modal directly from a specific field.
+### 2. CopilotChat (Conversational & Resumable)
 
-### Implementation Example
+**Best for:** Complex tasks, deep rewriting, or iterative content development.
+**Workflow**: You "inject" a block of content into a persistent chat session. You can then have a multi-turn conversation with the AI to refine, expand, or change the tone of that content.
+**Experience**: Conversational and context-aware. Once the content is perfected in chat, the final version is synced back to your page.
 
-To use it, simply chain the `hintAction` method to your field definition. You must provide the `blockType` (to identify which block in the Builder is being targeted) and the `fieldPath` (the dot-notation path to the specific data key).
+## 🛠️ Integrating AI Workflows
+
+You can easily attach either AI workflow to any form component using the `hintAction` method.
+
+### Option A: Direct Content Generation
+
+Use this when you want to trigger the variant generation and selection modal directly from a field.
 
 ```php
 Textarea::make('about.description')
@@ -142,10 +170,36 @@ Textarea::make('about.description')
     ->columnSpanFull(),
 ```
 
-### Key Parameters:
-- **`blockType`**: This must match the `type` value of the block in your JSON structure (e.g., `folio.about`).
-- **`fieldPath`**: The specific key inside the block's `data` object where the AI content should be saved (e.g., `about.description`).
-- **`live()`**: It is recommended to keep the field reactive so that the UI updates immediately once a variant is accepted.
+**How it works**: Clicking the icon opens a modal that generates variants based on your Prompt Builder templates. Selecting a variant updates the field immediately.
+
+### Option B: CopilotChat Integration
+
+Use this when you want to open a conversational chat where the content of this specific field is the starting point for the AI's work.
+
+```php
+Textarea::make('about.description2')
+    ->label('Description 2')
+    ->default("I believe great interfaces are invisible — they get out of the user's way. My work is fast, accessible and built to last. When I'm not coding, you'll find me hiking or hunting for a good espresso.")
+    ->live()
+    ->hintAction(function () {
+        try {
+            return InsertToChatAction::make('insert-to-chat');
+        } catch (\Exception $e) {
+            return null;
+        }
+    })
+    ->rows(4)
+    ->columnSpanFull()
+    ->required(),
+```
+
+**How it works**: Clicking the icon opens the CopilotChat interface. The content of this field is injected into the chat, allowing you to "talk" to the AI to refine it. Once satisfied, the chat session can sync the final result back to the page.
+
+### Key Parameters
+
+- **`blockType`** (Direct Only): Must match the `type` value of the block in your JSON structure (e.g., `folio.about`).
+- **`fieldPath`** (Direct Only): The specific key inside the block's `data` object where the AI content should be saved (e.g., `about.description`).
+- **`live()`**: Recommended for both options so that the UI updates immediately once the AI content is accepted or synced.
 
 ## 📦 Templates
 
@@ -154,6 +208,7 @@ Textarea::make('about.description')
 Modern multi-purpose landing page template based on [Play Tailwind](https://tailgrids.com/free-templates/play-tailwind/) (MIT License). Includes hero, services, pricing, team, and testimonial sections.
 
 **Additional Features:**
+
 - RTL support for Right-to-Left languages
 - Multi-language support with built-in language switcher
 - Arabic sample content included
@@ -335,7 +390,7 @@ class Navbar extends PageBlock
 ### Known Limitations
 
 - Some minor Arabic text is still hardcoded (planned to be dynamic in future updates)
-- RTL support needs more testing and refinement, especially for responsive behavior on mobile devices
+- RTL support needs more testing and refinement, especially for responsive behavior on mobile
 - Language switcher is currently available for Play template only
 
 ## 👨‍💻 Developer Guide: Adding Custom Blocks

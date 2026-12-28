@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use EslamRedaDiv\FilamentCopilot\FilamentCopilotPlugin;
+use Filament\Enums\GlobalSearchPosition;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -20,6 +22,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use pxlrbt\FilamentSpotlight\SpotlightPlugin;
 use Z3d0X\FilamentFabricator\FilamentFabricatorPlugin;
 
 class AdminPanelProvider extends PanelProvider
@@ -41,6 +44,7 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarWidth('17rem')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
+            ->globalSearch(position: GlobalSearchPosition::Sidebar)
             ->pages([
                 Dashboard::class,
             ])
@@ -55,6 +59,12 @@ class AdminPanelProvider extends PanelProvider
                     ->translationMode(TranslationMode::Astrotomic)
                     ->locales(['en' => 'English', 'ar' => 'Arabic'])
                     ->defaultLocale('en'),
+                FilamentCopilotPlugin::make()
+                    ->managementEnabled()
+                    ->memoryEnabled(true)
+                    ->rateLimitEnabled(false)
+                    ->auditEnabled(false),
+                SpotlightPlugin::make(),
             ])
             ->middleware([
                 EncryptCookies::class,

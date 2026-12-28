@@ -89,7 +89,7 @@ class AgentPromptResource extends Resource
                 TextColumn::make('title')->searchable()->sortable(),
                 TextColumn::make('content_type')->searchable()->sortable(),
                 TextColumn::make('description')->searchable()->sortable(),
-                TextColumn::make('updated_at')->dateTime()->label('Updated'),
+                // TextColumn::make('updated_at')->dateTime()->label('Updated'),
             ])
             ->filters([
             ])

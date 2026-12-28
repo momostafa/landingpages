@@ -38,6 +38,8 @@ trait HasPreviewModal
 
         $data['component'] = $component;
 
+        // dd($data);
+
         return $data;
     }
 }

@@ -64,7 +64,6 @@ class AgentPrompt extends Model
 
         return collect($mention);
 
-        return collect($mention);
     }
 
     /**
@@ -119,5 +118,6 @@ class AgentPrompt extends Model
 
     protected $casts = [
         'prompt_blocks' => 'array',
+        'model_settings' => 'array',
     ];
 }

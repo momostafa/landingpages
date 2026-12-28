@@ -192,6 +192,7 @@ class ContentAction extends Action
                                             // to update source field "without extra calls to refresh the block"
                                             ->action(function (array $mountedActions, Action $parentAction) {
                                                 // 1. Get the variants from the modal's state
+                                                // Important! use ->getRawData()
                                                 $parentData = $mountedActions[0]->getRawData();
                                                 $variants = $parentData['generated_variants'] ?? [];
                                                 $selectedKey = $parentData['active_variant_tab'] ?? 'Option 1';

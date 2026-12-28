@@ -1,5 +1,13 @@
 {
     "repositories": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/momostafa/filament-copilot-dev"
+        },
+        {
+          "type": "vcs",
+          "url": "https://github.com/momostafa/filament-spotlight"
+        }
       ],
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/livewire-starter-kit",
@@ -15,16 +23,19 @@
         "codeat3/blade-devicons": "^1.9",
         "codeat3/blade-google-material-design-icons": "^1.20",
         "codeat3/blade-unicons": "^1.9",
+        "eslam-reda-div/filament-copilot": "dev-main",
         "filament/filament": "^4.16",
         "guava/filament-icon-picker": "^3.1",
         "happenv-com/filament-translatable": "^5.0",
-        "laravel/ai": "^0.7.2",
+        "laravel/ai": "^1.4",
         "laravel/framework": "^12.5",
         "laravel/mcp": "^1.1",
         "laravel/tinker": "^2.10.1",
         "livewire/flux": "^2.1.1",
         "livewire/volt": "^1.7.0",
         "mokhosh/filament-rating": "^2.0",
+        "pharaonic/livewire-tagify": "^3.0",
+        "pxlrbt/filament-spotlight": "dev-main",
         "z3d0x/filament-fabricator": "^2.6"
     },
     "require-dev": {

@@ -90,36 +90,29 @@ class Testimonial extends PageBlock
                                                     ->label('Image')
                                                     ->image()
                                                     ->visibility('public')
-                                                    ->directory('templates/media/testimonial')
+                                                    ->directory('media/templates/folio/testimonial')
                                                     ->required(),
                                             ])
                                             ->default([
                                                 [
-                                                    'image' => ['templates/upwind/assets/images/client/01.jpg'],
+                                                    'image' => ['templates/folio/assets/images/testimonials/author-01.jpg'],
                                                     'author' => 'Thomas Israel',
                                                     'author_position' => 'Staff Engineer, Algolia',
                                                     'content' => 'It seems that only fragments of the original text remain in the Lorem Ipsum texts used today.',
                                                     'rating' => 5,
                                                 ],
                                                 [
-                                                    'image' => ['templates/upwind/assets/images/client/02.jpg'],
+                                                    'image' => ['templates/folio/assets/images/testimonials/author-02.jpg'],
                                                     'author' => 'Carl Oliver',
                                                     'author_position' => 'Staff Engineer, Algolia',
                                                     'content' => "The most well-known dummy text is the 'Lorem Ipsum', which is said to have originated in the 16th century.",
                                                     'rating' => 5,
                                                 ],
                                                 [
-                                                    'image' => ['templates/upwind/assets/images/client/03.jpg'],
+                                                    'image' => ['templates/folio/assets/images/testimonials/author-03.jpg'],
                                                     'author' => 'Barbara McIntosh',
                                                     'author_position' => 'Staff Engineer, Algolia',
                                                     'content' => 'One disadvantage of Lorum Ipsum is that in Latin certain letters appear more frequently than others.',
-                                                    'rating' => 5,
-                                                ],
-                                                [
-                                                    'image' => ['templates/upwind/assets/images/client/04.jpg'],
-                                                    'author' => 'Jill Webb',
-                                                    'author_position' => 'Staff Engineer, Algolia',
-                                                    'content' => 'Thus, Lorem Ipsum has only limited suitability as a visual filler for German texts.',
                                                     'rating' => 5,
                                                 ],
                                             ])

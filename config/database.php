@@ -57,6 +57,8 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+            // Need to Fix: PHP 8.5 Deprecated: Constant PDO::MYSQL_ATTR_SSL_CA is deprecated since 8.5,
+            // use Pdo\Mysql::ATTR_SSL_CA
             'options' => extension_loaded('pdo_mysql') ? array_filter([
                 PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],

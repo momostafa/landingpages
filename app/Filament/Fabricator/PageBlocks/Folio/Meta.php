@@ -75,8 +75,8 @@ class Meta extends PageBlock
                                     ->label('Favicon')
                                     ->image()
                                     ->visibility('public')
-                                    ->default('templates/folio/assets/img/user-sidebar-thumb.png')
-                                    ->directory('templates/media/meta'),
+                                    ->default('templates/folio/assets/images/favicon.ico')
+                                    ->directory('media/templates/folio/meta'),
                             ]),
                     ]),
             ]);

@@ -3,6 +3,7 @@
 namespace App\Filament\Fabricator\PageBlocks\Folio;
 
 use App\Filament\Actions\ContentAction;
+use App\Filament\Actions\InsertToChatAction;
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
@@ -33,7 +34,7 @@ class About extends PageBlock
                 Section::make(__('About Section'))
                     ->description(__('This section is used to display your About section.'))
                     ->collapsible()
-                    ->collapsed(true)
+                    ->collapsed(false)
                     ->visible(fn (Get $get) => (bool) ($get('about.is_active') ?? true))
                     ->icon('heroicon-o-photo')
                     ->schema([
@@ -47,6 +48,7 @@ class About extends PageBlock
                                             ->label('About Image')
                                             ->image()
                                             ->visibility('public')
+                                            ->default('templates/folio/assets/images/about/profile.jpg')
                                             ->directory('media/templates/folio/about')
                                             ->columnSpanFull()
                                             ->required(),
@@ -76,7 +78,7 @@ class About extends PageBlock
                                                         ->blockType('folio.about')
                                                         ->fieldPath('about.description');
                                                 } catch (\Exception $e) {
-                                                    return null;
+                                                    return $e->getMessage();
                                                 }
                                             })
                                             ->live()
@@ -86,10 +88,20 @@ class About extends PageBlock
                                         Textarea::make('about.description2')
                                             ->label('Description 2')
                                             ->default("I believe great interfaces are invisible — they get out of the user's way. My work is fast, accessible and built to last. When I'm not coding, you'll find me hiking or hunting for a good espresso.")
+                                            ->live()
+                                            ->hintAction(function () {
+                                                try {
+                                                    return InsertToChatAction::make('insert-to-chat');
+                                                    // Pass the field component itself
+                                                } catch (\Exception $e) {
+                                                    return null;
+                                                }
+                                            })
                                             ->rows(4)
                                             ->columnSpanFull()
                                             ->required(),
                                     ])->columns(3),
+
                                 Section::make(__('About Skills'))
                                     ->description(__('Add your About Skills here'))
                                     ->icon('heroicon-o-sparkles')

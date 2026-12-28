@@ -86,7 +86,7 @@ class Services extends PageBlock
                                                     ->label('Service Image')
                                                     ->image()
                                                     ->visibility('public')
-                                                    ->directory('templates/folio/services'),
+                                                    ->directory('media/templates/folio/services'),
                                             ])->columns(2)
                                             ->default([
                                                 [

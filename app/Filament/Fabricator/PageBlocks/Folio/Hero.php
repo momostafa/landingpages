@@ -4,7 +4,7 @@ namespace App\Filament\Fabricator\PageBlocks\Folio;
 
 use Filament\Forms\Components\Builder\Block;
 use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Group;
@@ -44,161 +44,96 @@ class Hero extends PageBlock
                                         TextInput::make('hero.section_name')
                                             ->label(__('Hero Section Name'))
                                             ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('Portfolio'))
+                                            ->default('Available for work')
+                                            ->placeholder(__('Available for work'))
                                             ->maxLength(140),
-                                        TextInput::make('hero.h1_part1')
-                                            ->label('Hero H1 Part 1')
-                                            ->default('I Craft The')
+                                        TextInput::make('hero.heading')
+                                            ->label('Heading 1')
+                                            ->default('Hi, ')
                                             ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('I Craft The'))
+                                            ->placeholder(__('Hi, '))
                                             ->maxLength(160),
-                                        TextInput::make('hero.h1_part2')
-                                            ->label('Hero H1 Part 2')
-                                            ->default('Digital Landscape')
+                                        TextInput::make('hero.heading2')
+                                            ->label('Heading 2')
+                                            ->default("I'm Eliott")
                                             ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('Digital Landscape'))
+                                            ->placeholder(__("I'm Eliott"))
                                             ->maxLength(160),
-                                        TextInput::make('hero.text_part1')
-                                            ->label('Hero Text Part 1')
-                                            ->default('I am a')
+                                        Textarea::make('hero.description')
+                                            ->label('Description')
+                                            ->default('Freelance UI/UX Designer & Frontend Developer. I design and build digital products that people love to use — fast, clean, and accessible')
+                                            ->placeholder(__('Enter Description e.g. Freelance UI/UX Designer & Frontend Developer...'))
+                                            ->maxLength(160)
+                                            ->columnSpanFull(),
+                                        TextInput::make('hero.view_my_work')
+                                            ->label('View my work')
+                                            ->default('View my work')
                                             ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('I am a'))
+                                            ->placeholder(__('View my work'))
                                             ->maxLength(160),
-                                        TextInput::make('hero.text_part2')
-                                            ->label('Hero Text Part 2')
-                                            ->default('Frontend Developer')
+                                        TextInput::make('hero.view_my_work_url')
+                                            ->label('View my work URL')
+                                            ->default('#portfolio')
+                                            // ->url()
                                             ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('Frontend Developer'))
+                                            ->placeholder(__('View my work'))
                                             ->maxLength(160),
-                                        TextInput::make('hero.text_part3')
-                                            ->label('Hero Text Part 3')
-                                            ->default('at heart and, i create features that are best suited for the job at hand.')
+                                        TextInput::make('hero.get_in_touch')
+                                            ->label('Get in touch')
+                                            ->default('Get in touch')
                                             ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('at heart and, i create features that are best suited for the job at hand.'))
-                                            ->maxLength(255),
+                                            ->placeholder(__('Get in touch'))
+                                            ->maxLength(160),
+                                        TextInput::make('hero.get_in_touch_url')
+                                            ->label('Get in touch URL')
+                                            ->default('#contact')
+                                            // ->url()
+                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
+                                            ->placeholder(__('Get in touch'))
+                                            ->maxLength(160),
+                                        TextInput::make('hero.projects_done')
+                                            ->label('Projects Done')
+                                            ->default('34+')
+                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
+                                            ->placeholder(__('34+'))
+                                            ->maxLength(50),
+                                        TextInput::make('hero.happy_clients')
+                                            ->label('Happy Clients')
+                                            ->default('21+')
+                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
+                                            ->placeholder(__('21+'))
+                                            ->maxLength(50),
+                                        TextInput::make('hero.experience')
+                                            ->label('Experience')
+                                            ->default('5y+')
+                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
+                                            ->placeholder(__('5y+'))
+                                            ->maxLength(50),
                                     ])->columns(3),
 
                                 Section::make(__('Hero Image'))
-                                    ->description(__('Avatar or Logo for your Hero Section.'))
+                                    ->description(__('Image for your Hero Section.'))
                                     ->icon('heroicon-o-sparkles')
                                     ->collapsed(true)
                                     ->columns(3)
                                     ->schema([
-                                        FileUpload::make('hero.avatarlight')
-                                            ->label('Light - Hero Avatar')
-                                            ->default('templates/folio/assets/img/hero/user_thumb.png')
-                                            ->directory('templates/media/hero')
+                                        FileUpload::make('hero.image')
+                                            ->label('Hero Image')
+                                            ->default('templates/folio/assets/images/hero/profile.jpeg')
+                                            ->directory('media/templates/folio/hero')
                                             ->maxSize(10000)
                                             ->image()
                                             ->visibility('public')
                                             ->columnSpan(2)
                                             ->imageEditor()
-                                            ->helperText(__('This is your avatar or logo for your Hero Section.')),
-                                        FileUpload::make('hero.avatardark')
-                                            ->label('Dark - Hero Avatar')
-                                            ->default('templates/folio/assets/img/hero/user_thumb.png')
-                                            ->directory('templates/media/hero')
-                                            ->maxSize(10000)
-                                            ->image()
-                                            ->visibility('public')
-                                            ->columnSpan(2)
-                                            ->imageEditor()
-                                            ->helperText(__('This is your avatar or logo for your Hero Section.')),
-                                    ]),
+                                            ->helperText(__('Image for your Hero Section.')),
 
-                                Section::make('Availablity')
-                                    ->description(__('Availablity for your Hero Section.'))
-                                    ->icon('heroicon-o-sparkles')
-                                    ->collapsed(true)
-                                    ->columns(3)
-                                    ->schema([
-                                        TextInput::make('hero.availablity1')
-                                            ->label('Availablity 1')
-                                            ->default('Available for work')
+                                        TextInput::make('hero.image_badge')
+                                            ->label('Image Badge')
+                                            ->default('Open to projects')
                                             ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('Available for work'))
-                                            ->maxLength(160),
-                                        TextInput::make('hero.availablity2')
-                                            ->label('Availablity 2')
-                                            ->default('Full Time Job')
-                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('Full Time Job'))
-                                            ->maxLength(160),
-                                        TextInput::make('hero.button_text')
-                                            ->label('Button Text')
-                                            ->default('Hire Me')
-                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('Hire Me'))
-                                            ->maxLength(160),
-                                        TextInput::make('hero.button_link')
-                                            ->label('Button Link')
-                                            ->default('#contact')
-                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('#contact'))
-                                            ->maxLength(160),
-                                    ])->columns(2),
-
-                                Section::make('Partners / Clients Logo Slider')
-                                    ->description(__('Upload your Partners / Clients Logo Slider for your Hero Section.'))
-                                    ->icon('heroicon-o-sparkles')
-                                    ->collapsed(true)
-                                   // ->columns(2)
-                                    ->schema([
-                                        TextInput::make('hero.slider_title')
-                                            ->label('Title')
-                                            ->default('Trusted Partners')
-                                            ->prefixIcon('heroicon-o-bars-3-bottom-left')
-                                            ->placeholder(__('Partners / Clients'))
-                                            ->maxLength(160),
-                                        Repeater::make('hero.partners')
-                                            ->label('Partners')
-                                            ->schema([
-                                                FileUpload::make('logo')
-                                                    ->label('Logo')
-                                                    ->directory('templates/media/hero/partners')
-                                                    ->maxSize(10000)
-                                                    ->image()
-                                                    ->visibility('public')
-                                                    ->imageEditor()
-                                                    ->helperText(__('Upload your Partners / Clients Logo Slider for your Hero Section.'))
-                                                    ->columnSpanFull(),
-                                                TextInput::make('name')
-                                                    ->label('Name')
-                                                    ->placeholder('Adobe Ltd.')
-                                                    ->maxLength(160),
-                                                TextInput::make('link')
-                                                    ->label('Link')
-                                                    ->placeholder('https://example.com')
-                                                    ->maxLength(160),
-                                            ])
-                                            ->columns(2)
-                                            ->default([
-                                                [
-                                                    'logo' => ['templates/folio/assets/img/partners/logo1.svg'],
-                                                    'name' => 'Adobaco Ltd.',
-                                                    'link' => 'https://example.com',
-                                                ],
-                                                [
-                                                    'logo' => ['templates/folio/assets/img/partners/logo2.svg'],
-                                                    'name' => 'Poppers Ltd.',
-                                                    'link' => 'https://example.com',
-                                                ],
-                                                [
-                                                    'logo' => ['templates/folio/assets/img/partners/logo3.svg'],
-                                                    'name' => 'Octopus Ltd.',
-                                                    'link' => 'https://example.com',
-                                                ],
-                                                [
-                                                    'logo' => ['templates/folio/assets/img/partners/logo4.svg'],
-                                                    'name' => 'Dulalix Ltd.',
-                                                    'link' => 'https://example.com',
-                                                ],
-                                                [
-                                                    'logo' => ['templates/folio/assets/img/partners/logo2.svg'],
-                                                    'name' => 'Poppers Ltd.',
-                                                    'link' => 'https://example.com',
-                                                ],
-                                            ]),
+                                            ->placeholder(__('Open to projects'))
+                                            ->maxLength(50),
                                     ]),
 
                             ]),

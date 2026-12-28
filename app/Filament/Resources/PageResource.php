@@ -27,7 +27,9 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Unique;
@@ -42,12 +44,109 @@ class PageResource extends Resource
 
     protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static ?string $recordTitleAttribute = 'title';
+    // protected static ?string $recordTitleAttribute = 'title';
 
-    // public static function getModel(): string
+    /**
+     * This tells Spotlight which fields to search across.
+     * We include 'title' and 'slug' as primary targets.
+     */
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['title', 'slug'];
+    }
+
+    /**
+     * This defines the main title shown in the Spotlight results.
+     * Since you already have $recordTitleAttribute = 'title',
+     * this method is optional but good for custom formatting.
+     */
+    public static function getGlobalSearchResultTitle(Model $record): string|Htmlable
+    {
+        return $record->title;
+    }
+
+    /**
+     * This adds "details" below the title in the Spotlight overlay.
+     * We can use this to show the layout or parent page for better context.
+     */
+    public static function getGlobalSearchResultDetails(Model $record): array
+    {
+        return [
+            'Layout' => $record->layout,
+            'Parent' => $record->parent?->title ?? 'Root',
+
+        ];
+    }
+
+    /**
+     * ACTION HIJACK: This adds the "Mention" button to the Spotlight results.
+     * Instead of navigating, it dispatches a Livewire event to the Chat UI.
+     */
+    // public static function getGlobalSearchResultActions(Model $record): array
     // {
-    //     return FilamentFabricator::getPageModel();
+    //     return [
+    //         Action::make('mention')
+    //             ->label('Mention')
+    //             ->icon('heroicon-o-document-text')
+    //             ->color('primary')
+    //             ->action(function () use ($record) {
+    //                 // Dispatch the event to the browser.
+    //                 // The Chat UI component will listen for this globally.
+    //                 $this->dispatch('copilot-mention-selected', [
+    //                     'id' => $record->id,
+    //                     'label' => $record->title,
+    //                     'content' => $record->content ?? '', // Ensure your Page model has a 'content' field or adjust accordingly
+    //                     'path' => $record->path ?? '',
+    //                 ]);
+    //             }),
+    //     ];
     // }
+
+    // public static function getGlobalSearchResultActions(Model $record): array
+    // {
+
+    //     return [
+    //     Action::make('mention')
+    //         ->label('Mention')
+    //         //->icon('heroicon-o-at')
+    //         ->color('primary')
+    //         ->action(function () use ($record) {
+    //             // This dispatches the event that our Chat UI listens for.
+    //             $this->dispatch('copilot-mention-selected', [
+    //                 'id' => $record->id,
+    //                 'label' => $record->title,
+    //                 'content' => $record->content ?? '',
+    //                 'path' => $record->path ?? '',
+    //             ]);
+    //         }),
+    // ];
+
+    // }
+
+    /**
+     * ACTION HIJACK: This adds the "Mention" button to the Spotlight results.
+     * Instead of navigating, it dispatches a Livewire event to the Chat UI.
+     */
+    public static function getGlobalSearchResultActions(Model $record): array
+    {
+        return [
+            Action::make('mention')
+                ->label('Mention')
+                // ->icon('heroicon-o-at') // heroicon-o-at doesn't exist
+                ->color('primary')
+                /**
+                 * Use the official Filament way to dispatch an event from Global Search.
+                 * This tells Filament to broadcast 'copilot-mention-selected'
+                 * with our payload, rather than trying to call a method on the component.
+                 */
+                ->dispatch('copilot-mention-selected', [
+                    'id' => $record->id,
+                    'label' => $record->title,
+                    'content' => '',
+                    'path' => '',
+                ]),
+        ];
+    }
 
     public static function form(Schema $schema): Schema
     {
